@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrosserie : prototype de site</title>
+<meta name="description" content="Carrosserie, peinture et débosselage. Touchez la zone abîmée, ajoutez vos photos et demandez un devis.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#19191d">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/orbitron.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="evite" href="#devis">Aller à la demande de devis</a>
+<div class="progres" aria-hidden="true"></div>
+
+<header class="tete">
+  <div class="large">
+    <a class="logo" href="#accueil"></a>
+    <nav id="menu" aria-label="Menu principal">
+      <a href="#reparation">Réparation</a><a href="#services">Services</a><a href="#resultats">Avant / après</a><a href="#assurance">Assurance</a><a href="#questions">Questions</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn plein appel" data-tel></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<div class="plateau">
+  <div class="scene" aria-hidden="true"><canvas id="toile"></canvas></div>
+  <div class="devant">
+
+    <section class="accueil" id="accueil" data-scene="0">
+      <div class="large">
+        <div class="pastilles"><a class="pastille ouvert" href="#contact"><i></i><span></span></a><span class="pastille proto">Prototype</span></div>
+        <h1></h1>
+        <p class="sous">Votre voiture, <span class="tourne">comme avant le choc</span></p>
+        <p class="intro">Tôlerie, peinture et débosselage à <span data-info="ville"></span>. Envoyez des photos des dégâts, on vous répond avec un devis.</p>
+        <div class="actions"><a class="btn plein" href="#devis">Demander un devis</a><a class="btn vide" data-tel="Appeler le"></a></div>
+      </div>
+      <fieldset class="teintes"><legend>Essayez une teinte</legend><div class="rang"></div><output></output></fieldset>
+    </section>
+
+    <section class="manifeste" data-scene="1"><div class="large"><p>Un choc, c’est déjà assez pénible. On redresse, on peint, et vous récupérez une voiture où il n’y a <b>plus rien à voir.</b></p></div></section>
+
+    <section class="etapes" id="reparation" aria-labelledby="t-rep">
+      <h2 class="cache" id="t-rep">Une portière réparée, étape par étape</h2>
+      <article data-scene="2"><div><span class="num">1</span><h3>Le choc</h3><p>Portière enfoncée, peinture arrachée. On commence par chercher tout ce qui est touché, y compris derrière la tôle.</p><img alt="Portière enfoncée et rayée" data-src="images/etape-2.webp"></div></article>
+      <article data-scene="3"><div><span class="num">2</span><h3>Le redressage</h3><p>La tôle reprend sa forme, puis on ponce jusqu’au métal. Une fine couche de mastic rattrape le dernier millimètre.</p><img alt="Portière poncée jusqu’au métal" data-src="images/etape-3.webp"></div></article>
+      <article data-scene="4"><div><span class="num">3</span><h3>L’apprêt</h3><p>Une couche grise et mate. Elle protège le métal, efface les traces de ponçage et accroche la peinture.</p><img alt="Côté de la voiture en apprêt gris" data-src="images/etape-4.webp"></div></article>
+      <article data-scene="5"><div><span class="num">4</span><h3>La teinte</h3><p>Préparée d’après le code peinture de votre voiture, puis posée en cabine. On déborde sur les panneaux voisins pour que le raccord disparaisse.</p><img alt="Côté de la voiture repeint" data-src="images/etape-5.webp"></div></article>
+      <article data-scene="6"><div><span class="num">5</span><h3>Le vernis</h3><p>Il protège la couleur et lui rend sa brillance. Un lustrage, un dernier contrôle sous les néons, et la voiture vous attend.</p><img alt="Voiture terminée" data-src="images/etape-6.webp"><a class="btn plein" href="#devis">Montrer mes dégâts</a></div></article>
+    </section>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="large">
+    <span class="sur">Services</span><h2>Ce qu’on fait à l’atelier</h2>
+    <ul class="cartes"></ul>
+  </div>
+</section>
+
+<section class="devis" id="devis">
+  <div class="large">
+    <div class="entete"><span class="sur">Devis</span><h2>Touchez ce qui est abîmé</h2><p class="chapo">Quatre étapes, deux minutes. Plus on en voit sur les photos, plus le devis est juste.</p></div>
+    <div class="etabli">
+      <div class="schema">
+        <svg viewBox="30 14 280 612" role="group" aria-label="Voiture vue de dessus, l’avant en haut. Touchez une ou plusieurs zones."></svg>
+        <p class="sens" aria-hidden="true">Avant de la voiture en haut</p>
+      </div>
+      <form novalidate autocomplete="on">
+        <ol class="fil"><li>Zones</li><li>Dégâts</li><li>Voiture</li><li>Contact</li></ol>
+
+        <fieldset data-pas="1"><legend>Quelles zones sont touchées ?</legend>
+          <ul class="choisies" aria-live="polite"></ul>
+          <label class="case"><input type="checkbox" id="f-doute" name="doute"><span>Je ne sais pas trop, ou toute la voiture</span></label>
+          <p class="faute" role="alert"></p>
+        </fieldset>
+
+        <fieldset data-pas="2" hidden><legend>Que s’est-il passé ?</legend>
+          <div class="puces" id="g-type"></div>
+          <div class="depot"><input type="file" id="f-photos" accept="image/*" multiple><label for="f-photos"><b>Ajouter des photos</b><span>Une de loin, une de près, une de côté. 6 au maximum.</span></label></div>
+          <ul class="vues"></ul>
+          <div class="q">Passez-vous par votre assurance ?<div class="puces" id="g-assur"></div></div>
+          <p class="faute" role="alert"></p>
+        </fieldset>
+
+        <fieldset data-pas="3" hidden><legend>Quelle est la voiture ?</legend>
+          <div class="grille">
+            <label>Immatriculation <small>facultatif</small><input id="f-immat" name="immat" placeholder="AA-123-AA" maxlength="12" autocapitalize="characters"></label>
+            <label>Marque<input id="f-marque" name="marque" list="marques" placeholder="Peugeot" required></label>
+            <label>Modèle<input id="f-modele" name="modele" placeholder="208" required></label>
+            <label>Année <small>facultatif</small><input id="f-annee" name="annee" inputmode="numeric" maxlength="4" placeholder="2019"></label>
+          </div>
+          <datalist id="marques"></datalist>
+          <p class="faute" role="alert"></p>
+        </fieldset>
+
+        <fieldset data-pas="4" hidden><legend>Comment vous répondre ?</legend>
+          <div class="grille">
+            <label>Nom<input id="f-nom" name="nom" autocomplete="name" required></label>
+            <label>Téléphone<input id="f-tel" name="tel" type="tel" autocomplete="tel" required></label>
+            <label class="plein">Email <small>facultatif</small><input id="f-mail" name="mail" type="email" autocomplete="email"></label>
+            <label class="plein">Un détail à ajouter ? <small>facultatif</small><textarea id="f-mot" name="mot" rows="3"></textarea></label>
+          </div>
+          <label class="case"><input type="checkbox" id="f-accord" name="accord"><span>J’accepte que ces informations servent à traiter ma demande de devis.</span></label>
+          <p class="faute" role="alert"></p>
+        </fieldset>
+
+        <div class="fin" hidden tabindex="-1"><h3>Votre demande est prête</h3><dl></dl><p class="note"></p><button type="button" class="btn vide" data-refaire>Faire une autre demande</button></div>
+        <div class="pieds"><button type="button" class="btn vide" data-retour hidden>Retour</button><button type="submit" class="btn plein">Continuer</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="resultats" id="resultats">
+  <p class="geant" aria-hidden="true"><b>AVANT</b> <i>APRÈS</i> <b>AVANT</b> <i>APRÈS</i></p>
+  <div class="large">
+    <div class="entete"><div><span class="sur">Avant / après</span><h2>Glissez pour réparer</h2></div><div class="onglets" role="group" aria-label="Choisir une réparation"></div></div>
+    <div class="compare"><img class="ap" alt=""><img class="av" alt=""><span class="et g">Avant</span><span class="et d">Après</span><i class="barre" aria-hidden="true"></i><input type="range" min="0" max="100" value="55" id="curseur" aria-label="Déplacer entre avant et après"></div>
+    <p class="exemple">Images 3D d’exemple. Elles laisseront la place aux vraies réparations du garage.</p>
+  </div>
+</section>
+
+<section class="assurance" id="assurance">
+  <div class="large">
+    <div class="gauche"><h2>Après un accident, dans l’ordre</h2>
+      <p class="loi"><b>Vous choisissez votre carrossier.</b> La loi vous laisse libre de votre réparateur, même si votre assureur en propose un autre.</p></div>
+    <ol>
+      <li><h3>Le constat</h3><p>Remplissez-le sur place avec l’autre conducteur, sur papier ou avec l’application e-constat auto. Prenez des photos avant de déplacer les voitures.</p></li>
+      <li><h3>La déclaration</h3><p>Prévenez votre assureur dans les 5 jours ouvrés, ou 2 jours ouvrés pour un vol. Dites-lui quel garage vous avez choisi.</p></li>
+      <li><h3>L’expert</h3><p>Votre assureur peut envoyer un expert. Il examine la voiture à l’atelier et valide le montant des réparations.</p></li>
+      <li><h3>La réparation</h3><p>Une fois l’accord reçu, on répare. À la remise des clés, il peut vous rester la franchise prévue par votre contrat.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="photos" id="photos"><div class="large"><span class="sur">Photos</span><h2>L’atelier en images</h2></div><ul class="bande" tabindex="0" aria-label="Photos de l’atelier"></ul></section>
+
+<section class="avis" id="avis"><div class="large"><div class="etoiles" aria-hidden="true">★★★★★</div><div><h2>Leurs mots, pas les nôtres</h2><p></p></div></div></section>
+
+<section class="questions" id="questions"><div class="large"><h2>Vos questions</h2><div class="liste"></div></div></section>
+
+<section class="contact" id="contact">
+  <div class="large">
+    <span class="sur">Contact</span><h2>Passez à l’atelier</h2>
+    <div class="fiche">
+      <div class="ou"><a class="pastille ouvert" href="#contact"><i></i><span></span></a><address></address><a class="gros" data-tel></a><a data-mail></a><div class="actions"><a class="btn plein" href="#devis">Demander un devis</a></div></div>
+      <table><caption class="cache">Horaires</caption><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="large"><span class="logo"></span><p class="mention"></p><p class="credit">Voiture 3D : <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" rel="noopener" target="_blank">Car Concept</a>, Unity Fan et Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="noopener" target="_blank">CC BY 4.0</a>, modifiée.</p></div></footer>
+
+<div class="barre-mobile"><a class="btn vide" data-tel="Appeler" data-court></a><a class="btn plein" href="#devis">Demander un devis</a></div>
+<script src="infos.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

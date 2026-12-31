@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": { "scene": "esbuild scene.js --bundle --minify --format=iife --global-name=Scene3D --outfile=../3d/scene.js" },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "0.180.0" }
+}
